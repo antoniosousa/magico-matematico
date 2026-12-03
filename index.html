@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mago Matemático</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#0f172a;
+    color:white;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+
+.card{
+    width:100%;
+    max-width:550px;
+    background:#1e293b;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,.3);
+}
+
+.cabecalho{
+    background:#0f172a;
+    border:1px solid #334155;
+    border-radius:10px;
+    padding:15px;
+    margin-bottom:20px;
+    text-align:left;
+    color:#e2e8f0;
+    line-height:1.6;
+    font-size:14px;
+}
+
+.cabecalho h3{
+    color:#fbbf24;
+    margin-bottom:10px;
+    text-align:center;
+}
+
+.mago{
+    text-align:center;
+    font-size:70px;
+    margin-bottom:10px;
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+#conteudo{
+    text-align:center;
+}
+
+p{
+    line-height:1.7;
+    margin-bottom:20px;
+}
+
+button{
+    background:#8b5cf6;
+    color:#fff;
+    border:none;
+    border-radius:10px;
+    padding:12px 24px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#7c3aed;
+}
+
+.numero{
+    font-size:50px;
+    font-weight:bold;
+    color:#fbbf24;
+    margin:20px 0;
+}
+
+.progresso{
+    text-align:center;
+    color:#cbd5e1;
+    font-size:14px;
+    margin-bottom:15px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+
+    <div class="cabecalho">
+        <h3>Atividade Escolar</h3>
+
+        <strong>Turma:</strong> 2º Ano - Desenvolvimento de Sistemas<br>
+        <strong>Escola:</strong> CETI Candido Oliveira<br>
+        <strong>Professor:</strong> Antonio Sousa
+
+        <p style="margin-top:10px;">
+            Esta atividade demonstra uma curiosidade matemática baseada
+            em operações algébricas. Siga as instruções do mago e descubra
+            como ele consegue prever o resultado final.
+        </p>
+    </div>
+
+    <div class="mago">🧙‍♂️</div>
+
+    <h2>Mago Matemático</h2>
+
+    <div class="progresso" id="progresso"></div>
+
+    <div id="conteudo"></div>
+
+</div>
+
+<script>
+
+const conteudo = document.getElementById('conteudo');
+const progresso = document.getElementById('progresso');
+
+const s = (Math.floor(Math.random() * 20) + 1) * 2;
+
+let etapa = 0;
+
+render();
+
+function avancar(){
+    etapa++;
+    render();
+}
+
+function atualizarProgresso(){
+    const etapasTotais = 5;
+
+    if(etapa <= etapasTotais){
+        progresso.innerHTML = `Passo ${etapa + 1} de ${etapasTotais + 1}`;
+    }else{
+        progresso.innerHTML = "";
+    }
+}
+
+function render(){
+
+    atualizarProgresso();
+
+    if(etapa === 0){
+        conteudo.innerHTML = `
+            <p>
+                Pense em qualquer número inteiro.<br>
+                Não me diga qual é.
+            </p>
+
+            <button onclick="avancar()">
+                Continuar
+            </button>
+        `;
+    }
+
+    else if(etapa === 1){
+        conteudo.innerHTML = `
+            <p>
+                Some o número pensado com ele mesmo.
+            </p>
+
+            <button onclick="avancar()">
+                Já fiz
+            </button>
+        `;
+    }
+
+    else if(etapa === 2){
+        conteudo.innerHTML = `
+            <p>
+                Agora some o número:
+            </p>
+
+            <div class="numero">${s}</div>
+
+            <button onclick="avancar()">
+                Já fiz
+            </button>
+        `;
+    }
+
+    else if(etapa === 3){
+        conteudo.innerHTML = `
+            <p>
+                Divida o resultado por 2.
+            </p>
+
+            <button onclick="avancar()">
+                Já fiz
+            </button>
+        `;
+    }
+
+    else if(etapa === 4){
+        conteudo.innerHTML = `
+            <p>
+                Agora subtraia o número que você pensou inicialmente.
+            </p>
+
+            <button onclick="avancar()">
+                Já fiz
+            </button>
+        `;
+    }
+
+    else if(etapa === 5){
+
+        progresso.innerHTML = "";
+
+        conteudo.innerHTML = `
+            <p style="font-size:26px;">
+                🔮 Estou lendo sua mente...
+            </p>
+        `;
+
+        setTimeout(() => {
+
+            conteudo.innerHTML = `
+                <p>
+                    O resultado que você encontrou foi:
+                </p>
+
+                <div class="numero">
+                    ${s/2}
+                </div>
+
+                <p>
+                    Impressionante, não é? ✨
+                </p>
+
+                <button onclick="location.reload()">
+                    Tentar Novamente
+                </button>
+            `;
+
+        }, 2500);
+    }
+}
+
+</script>
+
+</body>
+</html>
